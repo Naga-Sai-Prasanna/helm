@@ -1,0 +1,40 @@
+#change cause
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  # these labels are replicaset labels
+  labels:
+    project: roboshop
+    purpose: rs-demo
+    tier: frontend
+    component: frontend
+  annotations:
+    kubernetes.io/change-cause: {{ .values.deployment.changeCause }} 
+
+spec:
+  replicas: {{ .values.deployment.replicas }}
+  selector: 
+    # using these labels replica set selects the pod    
+    matchLabels:
+      project: roboshop
+      purpose: rs-demo
+      tier: frontend
+      component: frontend
+
+    # this is pod definition, pod is subset of replica
+  template:
+    metadata: 
+      labels:
+        project: roboshop
+        purpose: rs-demo
+        tier: frontend
+        component: frontend 
+    spec:
+     containers:
+     - name: nginx
+       image: nginx:{{ .values.deployment.imageVersion }}
+
+
+
+

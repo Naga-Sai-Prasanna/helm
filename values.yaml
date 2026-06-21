@@ -1,0 +1,21 @@
+# deployment:
+#   replicas: "1"
+#   # changeCause: "installing latest version"
+#   # changeCause: "installing 1.29.8 version"
+#   changeCause: "installing 1.29-trixie version"
+#   imageVersion: "1.29-trixie"
+
+# service:
+#   type: LoadBalancer
+
+
+
+# env speific values here we remove replicas from values.yaml and add it to values-dev.yaml and values-prod.yaml
+
+deployment:
+  #replicas: "1"
+  changeCause: "installing 1.29-trixie version"
+  imageVersion: "1.29-trixie"
+
+service:
+  type: LoadBalancer
